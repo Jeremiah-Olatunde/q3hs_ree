@@ -29,5 +29,9 @@
     "@types/node": "^24.1.0",
     "esbuild": "^0.25.8",
     "typescript": "^5.8.3"
+  },
+  "dependencies": {
+    "fp-ts": "^2.16.10",
+    "fp-ts-std": "^1.0.0"
   }
 }
