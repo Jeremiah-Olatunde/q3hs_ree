@@ -2,5 +2,18 @@
   "extends": [
     "@tsconfig/node24/tsconfig.json",
     "@tsconfig/strictest/tsconfig.json"
-  ]
+  ],
+  "include": ["source/**/*"],
+  "compilerOptions": {
+    "outDir": "output",
+    "baseUrl": ".",
+    "paths": {
+      "Array": ["./source/lib/fp-ts/Array.ts"],
+      "Either": ["./source/lib/fp-ts/Either.ts"],
+      "Function": ["./source/lib/fp-ts/Function.ts"],
+      "IO": ["./source/lib/fp-ts/IO.ts"],
+      "Random": ["./source/lib/fp-ts/Random.ts"],
+      "ReadonlyArray": ["./source/lib/fp-ts/ReadonlyArray.ts"]
+    }
+  }
 }
