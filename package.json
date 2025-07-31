@@ -1,0 +1,25 @@
+{
+  "name": "q3hs_ree",
+  "version": "0.0.0",
+  "description": "form validation with fp-ts",
+  "keywords": [
+    "fp-ts",
+    "form",
+    "validation"
+  ],
+  "homepage": "https://github.com/Jeremiah-Olatunde/q3hs_ree#readme",
+  "bugs": {
+    "url": "https://github.com/Jeremiah-Olatunde/q3hs_ree/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jeremiah-Olatunde/q3hs_ree.git"
+  },
+  "license": "ISC",
+  "author": "Jesuseun Jeremiah Olatunde",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
