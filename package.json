@@ -20,7 +20,7 @@
   "type": "module",
   "main": "output/index.mjs",
   "scripts": {
-    "build": "clear && npx esbuild source/index.mts --bundle --outdir=output --allow-overwrite --platform=node --target=node24 --format=esm --out-extension:.js=.mjs --watch",
+    "build": "clear && npx esbuild source/index.mts source/index.test.mts --bundle --outdir=output --allow-overwrite --platform=node --target=node24 --format=esm --out-extension:.js=.mjs --watch",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "devDependencies": {
