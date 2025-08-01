@@ -19,3 +19,24 @@ function validateLengthMax(length: number) {
       : Either.left(ErrorTooLong);
   };
 }
+
+{
+  const value = "hello world";
+  const expected = Either.right(value);
+  const actual = validateLengthMin(5)(value);
+  assert.deepStrictEqual(actual, expected);
+}
+
+{
+  const value = "good";
+  const expected = Either.left(ErrorTooShort);
+  const actual = validateLengthMin(5)(value);
+  assert.deepStrictEqual(actual, expected);
+}
+
+{
+  const value = "goodbye mars";
+  const expected = Either.left(ErrorTooLong);
+  const actual = validateLengthMax(3)(value);
+  assert.deepStrictEqual(actual, expected);
+}
