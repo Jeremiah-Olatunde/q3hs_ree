@@ -74,3 +74,39 @@ function validateTelephone(value: string) {
   const actual = validateLengthMax(3)(value);
   assert.deepStrictEqual(actual, expected);
 }
+
+{
+  const actual = Function.pipe(
+    Either.of("NG"),
+    Either.flatMap(validateAlpha2),
+    Either.flatMap(validateTelephone("+2348178917635")),
+  );
+
+  const expected = Either.right("+2348178917635");
+
+  assert.deepStrictEqual(actual, expected);
+}
+
+{
+  const actual = Function.pipe(
+    Either.of("SA"),
+    Either.flatMap(validateAlpha2),
+    Either.flatMap(validateTelephone("+2348178917635")),
+  );
+
+  const expected = Either.left(ErrorInvalidAlpha2);
+
+  assert.deepStrictEqual(actual, expected);
+}
+
+{
+  const actual = Function.pipe(
+    Either.of("US"),
+    Either.flatMap(validateAlpha2),
+    Either.flatMap(validateTelephone("+2348178917635")),
+  );
+
+  const expected = Either.left(ErrorTelephone["US"]);
+
+  assert.deepStrictEqual(actual, expected);
+}
