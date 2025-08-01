@@ -1,8 +1,10 @@
-import * as Either from "Either";
 import assert from "node:assert";
 
-const ErrorTooLong = "ErrorTooLong";
-const ErrorTooShort = "ErrorTooShort";
+import * as Either from "Either";
+import * as Function from "Function";
+
+const ErrorTooLong = "ErrorTooLong" as const;
+const ErrorTooShort = "ErrorTooShort" as const;
 
 function validateLengthMin(length: number) {
   return function (value: string) {
@@ -17,6 +19,38 @@ function validateLengthMax(length: number) {
     return length >= value.length
       ? Either.right(value)
       : Either.left(ErrorTooLong);
+  };
+}
+
+const ALPHA2 = ["NG", "CM", "US"] as const;
+type Alpha2 = (typeof ALPHA2)[number];
+
+const ErrorInvalidAlpha2 = "ErrorInvalidAlpha2" as const;
+
+function validateAlpha2(value: string) {
+  if (ALPHA2.includes(value as Alpha2)) {
+    return Either.right(value as Alpha2);
+  }
+
+  return Either.left(ErrorInvalidAlpha2);
+}
+
+const ErrorTelephone: Readonly<{ [K in Alpha2]: `ErrorInvalid${K}` }> = {
+  NG: "ErrorInvalidNG",
+  CM: "ErrorInvalidCM",
+  US: "ErrorInvalidUS",
+};
+
+const RegexTelephone: Readonly<Record<Alpha2, RegExp>> = {
+  NG: /^(?:\+234|0)[789][01]\d{8}$/,
+  CM: /^(?:\+237|0)[2368]\d{7}$/,
+  US: /^(?:\+1)?(?:\(\d{3}\)|\d{3})[- ]?\d{3}[- ]?\d{4}$/,
+};
+
+function validateTelephone(value: string) {
+  return function (alpha2: Alpha2) {
+    const valid = RegexTelephone[alpha2].test(value);
+    return valid ? Either.right(value) : Either.left(ErrorTelephone[alpha2]);
   };
 }
 
