@@ -54,6 +54,15 @@ function validateTelephone(value: string) {
   };
 }
 
+const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const ErrorInvalidEmail = "ErrorInvalidEmail" as const;
+
+function validateEmail(value: string) {
+  return regexEmail.test(value)
+    ? Either.right(value)
+    : Either.left(ErrorInvalidEmail);
+}
+
 {
   const value = "hello world";
   const expected = Either.right(value);
