@@ -63,13 +63,22 @@ function validateEmail(value: string) {
     : Either.left(ErrorInvalidEmail);
 }
 
-const regexNoSpecialCharacters = /^[A-Za-z\s-]+$/;
-const ErrorSpecialCharactersFound = "ErrorSpecialCharactersFound";
+const regexSpecialCharactersPresent = /[^A-Za-z0-9\s]/;
+const ErrorSpecialCharactersAbsent = "ErrorSpecialCharactersAbsent";
 
-function validateNoSpecialCharacters(value: string) {
-  return regexNoSpecialCharacters.test(value)
+function validateSpecialCharactersPresent(value: string) {
+  return regexSpecialCharactersPresent.test(value)
     ? Either.right(value)
-    : Either.left(ErrorSpecialCharactersFound);
+    : Either.left(ErrorSpecialCharactersAbsent);
+}
+
+const regexSpecialCharactersAbsent = /^[\p{L}\s-]+$/u;
+const ErrorSpecialCharactersPresent = "ErrorSpecialCharactersPresent";
+
+function validateSpecialCharactersAbsent(value: string) {
+  return regexSpecialCharactersAbsent.test(value)
+    ? Either.right(value)
+    : Either.left(ErrorSpecialCharactersPresent);
 }
 
 {
@@ -160,19 +169,31 @@ function validateNoSpecialCharacters(value: string) {
 }
 
 {
-  const actual = validateNoSpecialCharacters("Jeremiah Olatunde");
+  const actual = validateSpecialCharactersAbsent("Jeremiah Olatunde");
   const expected = Either.right("Jeremiah Olatunde");
   assert.deepStrictEqual(actual, expected);
 }
 
 {
-  const actual = validateNoSpecialCharacters("john-doe");
+  const actual = validateSpecialCharactersAbsent("john-doe");
   const expected = Either.right("john-doe");
   assert.deepStrictEqual(actual, expected);
 }
 
 {
-  const actual = validateNoSpecialCharacters("James Makes Money$");
-  const expected = Either.left(ErrorSpecialCharactersFound);
+  const actual = validateSpecialCharactersAbsent("James Makes Money$");
+  const expected = Either.left(ErrorSpecialCharactersPresent);
+  assert.deepStrictEqual(actual, expected);
+}
+
+{
+  const actual = validateSpecialCharactersPresent("James Makes Money$");
+  const expected = Either.right("James Makes Money$");
+  assert.deepStrictEqual(actual, expected);
+}
+
+{
+  const actual = validateSpecialCharactersPresent("James Makes Money");
+  const expected = Either.left(ErrorSpecialCharactersAbsent);
   assert.deepStrictEqual(actual, expected);
 }
