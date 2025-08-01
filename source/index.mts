@@ -119,3 +119,32 @@ function validateEmail(value: string) {
 
   assert.deepStrictEqual(actual, expected);
 }
+
+{
+  const actual = Function.pipe(
+    Either.of("jolatunde@luminara.io"),
+    Either.flatMap(validateEmail),
+  );
+
+  const expected = Either.right("jolatunde@luminara.io");
+
+  assert.deepStrictEqual(actual, expected);
+}
+
+{
+  const actual = Function.pipe(
+    Either.of("jolatundeluminara.io"),
+    Either.flatMap(validateEmail),
+  );
+
+  const expected = Either.left(ErrorInvalidEmail);
+
+  assert.deepStrictEqual(actual, expected);
+}
+{
+  const actual = Function.pipe(Either.of(""), Either.flatMap(validateEmail));
+
+  const expected = Either.left(ErrorInvalidEmail);
+
+  assert.deepStrictEqual(actual, expected);
+}
