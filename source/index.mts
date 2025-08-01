@@ -63,6 +63,15 @@ function validateEmail(value: string) {
     : Either.left(ErrorInvalidEmail);
 }
 
+const regexNoSpecialCharacters = /^[A-Za-z\s-]+$/;
+const ErrorSpecialCharactersFound = "ErrorSpecialCharactersFound";
+
+function validateNoSpecialCharacters(value: string) {
+  return regexNoSpecialCharacters.test(value)
+    ? Either.right(value)
+    : Either.left(ErrorSpecialCharactersFound);
+}
+
 {
   const value = "hello world";
   const expected = Either.right(value);
@@ -141,10 +150,29 @@ function validateEmail(value: string) {
 
   assert.deepStrictEqual(actual, expected);
 }
+
 {
   const actual = Function.pipe(Either.of(""), Either.flatMap(validateEmail));
 
   const expected = Either.left(ErrorInvalidEmail);
 
+  assert.deepStrictEqual(actual, expected);
+}
+
+{
+  const actual = validateNoSpecialCharacters("Jeremiah Olatunde");
+  const expected = Either.right("Jeremiah Olatunde");
+  assert.deepStrictEqual(actual, expected);
+}
+
+{
+  const actual = validateNoSpecialCharacters("john-doe");
+  const expected = Either.right("john-doe");
+  assert.deepStrictEqual(actual, expected);
+}
+
+{
+  const actual = validateNoSpecialCharacters("James Makes Money$");
+  const expected = Either.left(ErrorSpecialCharactersFound);
   assert.deepStrictEqual(actual, expected);
 }
