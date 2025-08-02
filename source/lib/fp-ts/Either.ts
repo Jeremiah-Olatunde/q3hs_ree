@@ -1,1 +1,8 @@
-export { type Either, left, right, of, flatMap } from "fp-ts/Either";
+export {
+  type Either,
+  left,
+  right,
+  of,
+  flatMap,
+  fromPredicate,
+} from "fp-ts/Either";

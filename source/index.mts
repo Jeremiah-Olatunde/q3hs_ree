@@ -1,5 +1,7 @@
 import * as Either from "Either";
 
+import "./telephone.mjs";
+
 export const ErrorTooLong = "ErrorTooLong" as const;
 export const ErrorTooShort = "ErrorTooShort" as const;
 
