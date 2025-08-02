@@ -1,4 +1,8 @@
+import * as Option from "fp-ts/Option";
+
 import * as Either from "Either";
+import * as Function from "Function";
+import * as Array from "Array";
 
 export const ERROR_ALPHA_CODE = "ERROR_ALPHA_CODE" as const;
 export const ERROR_TELEPHONE_NG = "ERROR_TELEPHONE_NG" as const;
@@ -29,8 +33,8 @@ export function fromString(value: string) {
 const BRAND_TELEPHONE: unique symbol = Symbol("TELEPHONE");
 type BrandTelephone = typeof BRAND_TELEPHONE;
 
-type TelephoneNG = string & Readonly<{ [BRAND_TELEPHONE]: "NG" }>;
-type TelephoneCM = string & Readonly<{ [BRAND_TELEPHONE]: "CM" }>;
+type TelephoneNG = `+${234}${string}` & Readonly<{ [BRAND_TELEPHONE]: "NG" }>;
+type TelephoneCM = `+${237}${string}` & Readonly<{ [BRAND_TELEPHONE]: "CM" }>;
 type Telephone = TelephoneNG | TelephoneCM;
 type FromCode<T extends AlphaCodeId<AlphaCode>> = T extends "NG"
   ? TelephoneNG
@@ -38,17 +42,13 @@ type FromCode<T extends AlphaCodeId<AlphaCode>> = T extends "NG"
     ? TelephoneCM
     : never;
 
-export const empty: Either.Either<"ERROR_TELEPHONE", Telephone> = Either.left(
-  "ERROR_TELEPHONE" as const,
-);
-
 type ConfigRegExp = Readonly<{
   [K in AlphaCodeId<AlphaCode>]: RegExp;
 }>;
 
 const CONFIG_REGEXP: ConfigRegExp = {
-  NG: /^(?:\+234|0)[789][01]\d{8}$/,
-  CM: /^(?:\+237|0)[2368]\d{7}$/,
+  NG: /^(?:\+234)[789][01]\d{8}$/,
+  CM: /^(?:\+237)[2368]\d{7}$/,
 };
 
 type ConfigError = Readonly<{
@@ -75,4 +75,37 @@ export function validateTelephone(value: string) {
 
     return Either.left(error);
   };
+}
+
+export function validateTelephones(value: string) {
+  return function (
+    codes: readonly AlphaCode[],
+  ): Either.Either<"ERROR_TELEPHONE", Telephone> {
+    const error = Either.left("ERROR_TELEPHONE" as const);
+
+    if (Array.isEmpty(codes)) {
+      return error;
+    }
+
+    const validator = validateTelephone(value);
+    return Function.pipe(
+      codes,
+      Array.map(validator),
+      Array.findFirst(Either.isRight),
+      Option.foldW(Function.constant(error), Function.identity),
+    );
+  };
+}
+
+export function getAlphaCode<T extends Telephone>(
+  telephone: T,
+): T[BrandTelephone] {
+  switch (telephone.slice(0, 4)) {
+    case "+234":
+      return "NG";
+    case "+237":
+      return "CM";
+    default:
+      throw "unreachable";
+  }
 }

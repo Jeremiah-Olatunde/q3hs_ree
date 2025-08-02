@@ -1,1 +1,1 @@
-export { pipe } from "fp-ts/function";
+export { pipe, constant, identity } from "fp-ts/function";

@@ -1,1 +1,1 @@
-export { replicate } from "fp-ts/ReadonlyArray";
+export { replicate, isEmpty, map, findFirst } from "fp-ts/ReadonlyArray";

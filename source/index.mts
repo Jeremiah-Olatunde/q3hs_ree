@@ -10,7 +10,7 @@ import * as AlphaCode from "./telephone.mjs";
 {
   const attempt = NonEmptyArray.fromReadonlyArray(AlphaCode.ALPHA_CODES);
 
-  const validate = AlphaCode.validateTelephone("+234818917635");
+  const validate = AlphaCode.validateTelephone("+2348178917635");
   const inspect = Function.pipe(
     attempt,
     Option.map((codes) => {
@@ -19,7 +19,13 @@ import * as AlphaCode from "./telephone.mjs";
       const tail = NonEmptyArray.tail(validated);
       return Alt.altAll(Either.Alt)(head)(tail);
     }),
+    Option.map(Either.map(AlphaCode.getAlphaCode)),
   );
 
   console.log(inspect);
+}
+
+{
+  const x = AlphaCode.validateTelephones("08178917635")(AlphaCode.ALPHA_CODES);
+  console.log(x);
 }

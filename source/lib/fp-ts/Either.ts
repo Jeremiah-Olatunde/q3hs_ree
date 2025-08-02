@@ -6,4 +6,6 @@ export {
   of,
   flatMap,
   fromPredicate,
+  map,
+  isRight,
 } from "fp-ts/Either";
