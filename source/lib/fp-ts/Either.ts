@@ -1,4 +1,5 @@
 export {
+  Alt,
   type Either,
   left,
   right,
